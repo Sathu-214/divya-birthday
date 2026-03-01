@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DIVYA: THE ROYAL PREMIERE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:ital,wght@1,400;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffd700; --velvet: #660000; --fire: #ff4500; --heaven: #fff9e6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Cinzel', serif; }
+
+        /* HEAVENLY FOG VIGNETTE */
+        #letterFog {
+            position: fixed; inset: 0; z-index: 5500; pointer-events: none;
+            box-shadow: inset 0 0 180px 100px rgba(0,0,0,1), inset 0 0 120px rgba(255, 215, 0, 0.2);
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.9) 100%);
+            opacity: 0; transition: opacity 3s ease;
+        }
+
+        .firefly {
+            position: absolute; width: 6px; height: 6px; background: var(--gold);
+            border-radius: 50%; filter: blur(2px); box-shadow: 0 0 15px var(--gold);
+            animation: drift 8s linear infinite; z-index: 10; pointer-events: none;
+        }
+        @keyframes drift { 0% { transform: translate(0, 0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translate(150px, -500px); opacity: 0; } }
+
+        .screen {
+            position: fixed; inset: 0; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            background: radial-gradient(circle at center, #220101 0%, #000 100%);
+        }
+
+        #intro { display: flex; z-index: 100; cursor: pointer; }
+        .movie-title { font-size: 3.8rem; color: #fff; text-align: center; text-shadow: 0 0 30px #fff, 0 0 60px var(--fire); letter-spacing: 12px; font-weight: 900; }
+
+        .mega-shake { animation: vibrate 0.1s infinite; }
+        @keyframes vibrate { 0% { transform: translate(10px, 10px); } 50% { transform: translate(-10px, -10px); } }
+
+        .gold-cake { font-size: 120px; cursor: pointer; filter: drop-shadow(0 0 40px var(--gold)); z-index: 200; }
+
+        .full-curtain {
+            position: absolute; inset: 0; background: var(--velvet);
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 500; border-bottom: 8px solid var(--gold);
+        }
+        .curtain-num-text { color: var(--gold); font-size: 10rem; font-weight: 900; text-shadow: 0 0 40px #000; }
+
+        .floating { position: absolute; pointer-events: none; animation: rise 6s linear forwards; z-index: 1000; font-size: 55px; }
+        @keyframes rise { 0% { transform: translateY(110vh); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-20vh); opacity: 0; } }
+        .heart-float { z-index: 6000; color: #ff6b6b; opacity: 0.4; filter: blur(1px); }
+
+        /* HEAVENLY BLOOM REVEAL */
+        .heavenly-bloom {
+            animation: bloom 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0;
+        }
+        @keyframes bloom {
+            0% { transform: scale(0); opacity: 0; filter: brightness(50) blur(30px); }
+            40% { opacity: 1; filter: brightness(10) blur(10px); }
+            100% { transform: scale(1); opacity: 1; filter: brightness(1) blur(0); }
+        }
+        
+        .letter-wrap { width: 88%; max-width: 650px; text-align: center; z-index: 5600; }
+        .message-body { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 1.25rem; 
+            line-height: 1.9; 
+            font-style: italic; 
+            font-weight: 400; 
+            color: var(--heaven); 
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            margin: 20px 0; 
+        }
+        .signature { 
+            font-family: 'Great Vibes', cursive; 
+            font-size: 3.2rem; 
+            color: var(--gold); 
+            margin-top: 25px; 
+            text-shadow: 0 0 20px var(--gold);
+            animation: pulseGlow 2s infinite alternate;
+        }
+        @keyframes pulseGlow { from { opacity: 0.7; transform: scale(1); } to { opacity: 1; transform: scale(1.05); } }
+    </style>
+</head>
+<body>
+
+    <div id="letterFog"></div>
+    <div id="firefly-box"></div>
+
+    <div id="intro" class="screen" onclick="toCakes()">
+        <h1 class="movie-title">DIVYA<br><span style="font-size: 1.4rem; color: var(--gold); letter-spacing: 15px;">PREMIERE 20</span></h1>
+    </div>
+
+    <div id="cake-screen" class="screen">
+        <h2 style="color: #fff; margin-bottom: 50px; letter-spacing: 8px;">💥 MEGA IGNITION 💥</h2>
+        <div style="display: flex; gap: 30px;">
+            <div class="gold-cake" onclick="cakeSupernova(this, 1)">🎂</div>
+            <div class="gold-cake" onclick="cakeSupernova(this, 2)">🎂</div>
+            <div class="gold-cake" onclick="cakeSupernova(this, 3)">🎂</div>
+        </div>
+    </div>
+
+    <div id="curtain-screen" class="screen">
+        <h2 id="curtain-header" style="color: #fff; position: absolute; top: 40px; z-index: 600; letter-spacing: 5px;">RAISE CURTAIN 1 / 20</h2>
+        <div id="fabric" class="full-curtain" onclick="raiseCurtain()">
+            <span id="curtain-num" class="curtain-num-text">1</span>
+        </div>
+    </div>
+
+    <div id="letter-screen" class="screen">
+        <div id="letterContent" class="letter-wrap">
+            <h3 style="font-size: 3rem; color: var(--gold); font-family: 'Cinzel', serif; font-weight: 700;">Dearest Divya,</h3>
+            <div class="message-body" id="typewriter"></div>
+            <p class="signature" id="sig" style="display:none;">Yours Forever ✨</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const message = `To my top favorite person in the entire universe,\n\nToday, the stars align just for you. 🌟 I have watched you walk through fire and conquer every hurdle with a strength that leaves me in awe. You aren't just a strong girl, Divya—you are a masterpiece in motion.\n\nYou are the kind of rare soul that makes the world feel like heaven just by being in it. May your 20th year be as breathtaking and beautiful as the light you bring into my life every single day.\n\nKeep shining, keep fighting, and never doubt for a second how deeply you are cherished. This is your premiere, and you are the greatest star I’ve ever known.`;
+        
+        let cur = 1, popped = 0, isOp = false, ballInt;
+
+        for(let i=0; i<45; i++) {
+            const f = document.createElement('div');
+            f.className = 'firefly';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.top = Math.random() * 100 + 'vh';
+            document.getElementById('firefly-box').appendChild(f);
+        }
+
+        function spawnFloating(type) {
+            const b = document.createElement('div');
+            b.className = type === 'heart' ? 'floating heart-float' : 'floating';
+            b.innerHTML = type === 'heart' ? '❤️' : '🎈';
+            b.style.left = (Math.random() * 90) + 'vw';
+            if(type === 'balloon') {
+                const colors = ['#800020', '#ffd700', '#ffffff'];
+                b.style.color = colors[Math.floor(Math.random() * 3)];
+            }
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 6000);
+        }
+
+        function cakeSupernova(el, type) {
+            el.style.visibility = 'hidden'; popped++;
+            document.body.classList.add('mega-shake');
+            setTimeout(() => document.body.classList.remove('mega-shake'), 800);
+            if (type === 1) confetti({ particleCount: 700, spread: 360, colors: ['#ffd700', '#fff'] });
+            else if (type === 2) confetti({ particleCount: 700, spread: 360, colors: ['#660000', '#ffd700'] });
+            else {
+                const end = Date.now() + 1500;
+                (function frame() {
+                    confetti({ particleCount: 20, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4500', '#ffd700'] });
+                    confetti({ particleCount: 20, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4500', '#ffd700'] });
+                    if (Date.now() < end) requestAnimationFrame(frame);
+                }());
+            }
+            if(popped === 3) setTimeout(toCurtains, 2000);
+        }
+
+        function toCakes() { document.getElementById('intro').style.display = 'none'; document.getElementById('cake-screen').style.display = 'flex'; }
+        function toCurtains() { document.getElementById('cake-screen').style.display = 'none'; document.getElementById('curtain-screen').style.display = 'flex'; ballInt = setInterval(() => spawnFloating('balloon'), 450); }
+
+        function raiseCurtain() {
+            if(isOp) return; isOp = true;
+            const colors = [['#ffd700', '#ffffff'], ['#ff4500', '#ffd700'], ['#ffffff', '#ff6b6b']];
+            const sel = colors[Math.floor(Math.random() * colors.length)];
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.8 }, colors: sel });
+            confetti({ particleCount: 100, spread: 120, origin: { y: 0.9, x: 0.2 }, colors: sel });
+            confetti({ particleCount: 100, spread: 120, origin: { y: 0.9, x: 0.8 }, colors: sel });
+
+            const fabric = document.getElementById('fabric');
+            fabric.style.transform = 'translateY(-100%)';
+            setTimeout(() => {
+                if(cur < 20) {
+                    cur++;
+                    fabric.style.transition = 'none'; fabric.style.transform = 'translateY(100%)';
+                    document.getElementById('curtain-num').innerText = cur;
+                    document.getElementById('curtain-header').innerText = `RAISE CURTAIN ${cur} / 20`;
+                    setTimeout(() => { fabric.style.transition = 'transform 0.8s ease-in'; fabric.style.transform = 'translateY(0)'; setTimeout(() => isOp = false, 800); }, 50);
+                } else { clearInterval(ballInt); setTimeout(toLetter, 800); }
+            }, 1000);
+        }
+
+        function toLetter() {
+            document.getElementById('curtain-screen').style.display = 'none';
+            document.getElementById('letter-screen').style.display = 'flex';
+            document.getElementById('letterFog').style.opacity = '1';
+            document.getElementById('letterContent').classList.add('heavenly-bloom');
+            
+            setInterval(() => spawnFloating('heart'), 1300);
+            
+            let j = 0; const target = document.getElementById('typewriter');
+            function type() { 
+                if (j < message.length) { 
+                    target.innerHTML += message.charAt(j) === '\n' ? '<br>' : message.charAt(j); 
+                    j++; setTimeout(type, 45); 
+                } else {
+                    setTimeout(() => { document.getElementById('sig').style.display = 'block'; }, 500);
+                }
+            }
+            setTimeout(type, 2800);
+        }
+    </script>
+</body>
+  </html>
